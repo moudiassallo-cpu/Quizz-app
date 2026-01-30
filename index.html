@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Le Quiz Moderne</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.86em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+    <!-- Page de Connexion -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>QuizMaster</h1>
+                </div>
+                <p class="tagline">Testez vos connaissances, défiez vos amis !</p>
+            </div>
+
+            <div class="login-form">
+                <h2>Connexion</h2>
+                <p class="form-description">Entrez votre nom pour commencer votre aventure</p>
+
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Nom d'utilisateur
+                    </label>
+                    <input type="text" id="username" placeholder="Ex: Marie_Quiz" maxlength="20">
+                    <div class="input-hint">Maximum 20 caractères</div>
+                </div>
+
+                <button class="login-btn" id="loginBtn">
+                    <i class="fas fa-rocket"></i> Commencer l'aventure
+                </button>
+
+                <div class="guest-option">
+                    <p>Ou <a href="#" id="guestLogin">continuer en tant qu'invité</a></p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span id="totalUsers">0</span> joueurs
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>100+</span> questions
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <p>Créé avec <i class="fas fa-heart"></i> pour les passionnés de savoir</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page des Catégories -->
+    <div class="categories-page hidden" id="categoriesPage">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userDisplayName">Invité</span>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <h1>QuizMaster</h1>
+            </div>
+
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle" title="Changer de thème">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="logout-btn" id="logoutBtn" title="Se déconnecter">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="categories-container">
+            <div class="page-header">
+                <h2>Choisissez une catégorie</h2>
+                <p class="page-subtitle">Sélectionnez un domaine pour commencer le quiz</p>
+
+                <div class="user-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="userHighScore">0</span>
+                            <span class="stat-label">Meilleur score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-play-circle"></i>
+                        <div class="stat-content">
+                            <span class="stat-value" id="userQuizCount">0</span>
+                            <span class="stat-label">Quiz terminés</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" data-category="mathematiques">
+                    <div class="category-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Mathématiques</h3>
+                    <p class="category-description">Calculs, géométrie, algèbre et logique</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+
+                <div class="category-card" data-category="physique">
+                    <div class="category-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Physique</h3>
+                    <p class="category-description">Mécanique, optique, électricité et physique quantique</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+
+                <div class="category-card" data-category="francais">
+                    <div class="category-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Français</h3>
+                    <p class="category-description">Grammaire, orthographe, littérature et conjugaison</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+
+                <div class="category-card" data-category="culture-generale">
+                    <div class="category-icon">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <h3>Culture Générale</h3>
+                    <p class="category-description">Histoire, géographie, sciences et actualité</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+
+                <div class="category-card" data-category="histoire">
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Histoire</h3>
+                    <p class="category-description">De l'Antiquité à nos jours, dates et personnages clés</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+
+                <div class="category-card" data-category="sciences">
+                    <div class="category-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Sciences</h3>
+                    <p class="category-description">Biologie, chimie, astronomie et découvertes</p>
+                    <div class="category-stats">
+                        <span><i class="fas fa-question"></i> 20 questions</span>
+                        <span><i class="fas fa-clock"></i> 10 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Comment jouer</h3>
+                <ul>
+                    <li>Chaque quiz contient 20 questions</li>
+                    <li>Vous avez 30 secondes par question</li>
+                    <li>Un score intermédiaire s'affiche toutes les 4 questions</li>
+                    <li>Votre meilleur score est sauvegardé</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Page du Quiz -->
+    <div class="quiz-page hidden" id="quizPage">
+        <header class="quiz-header">
+            <div class="quiz-header-left">
+                <button class="back-to-categories" id="backToCategories">
+                    <i class="fas fa-arrow-left"></i> Catégories
+                </button>
+                <div class="quiz-category" id="quizCategory">
+                    <i class="fas fa-calculator"></i>
+                    <span>Mathématiques</span>
+                </div>
+            </div>
+
+            <div class="quiz-header-center">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="progress-text" id="progressText">Question 1/20</div>
+                </div>
+            </div>
+
+            <div class="quiz-header-right">
+                <div class="timer" id="timer">
+                    <i class="fas fa-clock"></i>
+                    <span>30s</span>
+                </div>
+                <div class="score-display">
+                    <i class="fas fa-star"></i>
+                    <span id="currentScore">0</span> pts
+                </div>
+            </div>
+        </header>
+
+        <main class="quiz-container">
+            <div class="question-container">
+                <div class="question-header">
+                    <h2 id="questionNumber">Question 1</h2>
+                    <div class="difficulty" id="questionDifficulty">
+                        <span class="difficulty-label">Facile</span>
+                    </div>
+                </div>
+
+                <div class="question-content">
+                    <h3 id="questionText">Les questions sont ici</h3>
+
+                    <div class="hints">
+                        <div class="hint" id="hint1">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Indice 1: ...</span>
+                        </div>
+                        <div class="hint hidden" id="hint2">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Indice 2: ...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="answers-grid" id="answerButtons">
+                    <!-- Les boutons de réponses seront générés ici -->
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="hint-btn" id="hintBtn">
+                        <i class="fas fa-lightbulb"></i> Indice
+                    </button>
+                    <button class="next-btn" id="nextBtn">
+                        Suivant <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-sidebar">
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-user"></i> Joueur</h4>
+                    <p id="quizUserName">Invité</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-chart-line"></i> Progression</h4>
+                    <div class="progress-dots" id="progressDots">
+                        <!-- Les points de progression seront générés ici -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-trophy"></i> Score intermédiaire</h4>
+                    <div class="intermediate-score" id="intermediateScore">
+                        <div class="score-item">
+                            <span>Q4:</span>
+                            <span id="scoreQ4">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span>Q8:</span>
+                            <span id="scoreQ8">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span>Q12:</span>
+                            <span id="scoreQ12">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span>Q16:</span>
+                            <span id="scoreQ16">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-history"></i> Historique</h4>
+                    <div class="history-list" id="historyList">
+                        <!-- L'historique sera généré ici -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modal pour le score intermédiaire -->
+        <div class="modal-overlay hidden" id="scoreModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-chart-bar"></i> Score intermédiaire</h3>
+                    <button class="modal-close" id="closeScoreModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="score-summary">
+                        <div class="score-circle">
+                            <span id="modalScoreValue">0</span>
+                            <small>points</small>
+                        </div>
+                        <p class="score-message" id="scoreMessage">Continue comme ça !</p>
+                    </div>
+                    <div class="score-details">
+                        <p><i class="fas fa-check-circle"></i> Réponses correctes: <span id="correctAnswers">0</span></p>
+                        <p><i class="fas fa-times-circle"></i> Réponses incorrectes: <span id="incorrectAnswers">0</span></p>
+                        <p><i class="fas fa-percentage"></i> Taux de réussite: <span id="successRate">0%</span></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="continue-btn" id="continueQuiz">
+                        Continuer le quiz <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page des Résultats -->
+    <div class="results-page hidden" id="resultsPage">
+        <div class="results-container">
+            <div class="results-header">
+                <div class="results-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>Quiz Terminé !</h2>
+                <p class="results-subtitle" id="resultsSubtitle">Catégorie: <span id="resultsCategory">Mathématiques</span></p>
+            </div>
+
+            <div class="results-content">
+                <div class="final-score">
+                    <div class="score-circle-large">
+                        <span id="finalScoreValue">0</span>
+                        <small>points</small>
+                    </div>
+                    <div class="score-grade" id="scoreGrade">
+                        <span>Excellent !</span>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-box">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-content">
+                            <span class="stat-number" id="finalCorrect">0</span>
+                            <span class="stat-label">Correctes</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-percentage"></i>
+                        <div class="stat-content">
+                            <span class="stat-number" id="finalPercentage">0%</span>
+                            <span class="stat-label">Réussite</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-content">
+                            <span class="stat-number" id="finalTime">0</span>
+                            <span class="stat-label">Secondes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-message" id="resultsMessage">
+                    <h3><i class="fas fa-medal"></i> Félicitations !</h3>
+                    <p id="messageText">Vous avez réalisé un excellent score ! Continuez ainsi.</p>
+                </div>
+
+                <div class="score-history">
+                    <h4><i class="fas fa-history"></i> Votre progression</h4>
+                    <div class="history-chart">
+                        <div class="chart-bar" style="height: 30%;" data-score="30%"></div>
+                        <div class="chart-bar" style="height: 50%;" data-score="50%"></div>
+                        <div class="chart-bar" style="height: 70%;" data-score="70%"></div>
+                        <div class="chart-bar" style="height: 90%;" data-score="90%"></div>
+                        <div class="chart-bar active" style="height: 80%;" data-score="80%"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>1er</span>
+                        <span>2ème</span>
+                        <span>3ème</span>
+                        <span>4ème</span>
+                        <span>Ce quiz</span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="action-btn retry-btn" id="retryBtn">
+                        <i class="fas fa-redo"></i> Réessayer ce quiz
+                    </button>
+                    <button class="action-btn categories-btn" id="backToCategoriesFromResults">
+                        <i class="fas fa-layer-group"></i> Voir les catégories
+                    </button>
+                    <button class="action-btn share-btn" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Partager mon score
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-footer">
+                <p>Merci d'avoir joué ! <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
